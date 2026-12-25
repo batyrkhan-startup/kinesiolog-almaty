@@ -85,7 +85,7 @@ footer.solid{background:var(--deep);color:#fff;padding-block:56px}footer .wrap{d
  :root{--head:60px}body{font-size:16px}.mark{font-size:19px}header{gap:12px}header .btn{padding-inline:16px}
  #ground{background:radial-gradient(ellipse 90% 48% at 50% 30%,#8ba5a9 0,#64808700 100%),linear-gradient(180deg,#48626a,#2b4047 62%)}
  .stage{align-items:flex-end;padding-bottom:28px}.copy{width:100%;gap:14px}.copy p{font-size:17px}
- .copy::before{inset:-70px -16px -40px;background:linear-gradient(180deg,#2b404700,#2b4047e0 26%,#2b4047)}
+ .copy::before{inset:-70px calc(max(5vw,16px)*-1) -40px;background:linear-gradient(180deg,#2b404700,#2b4047e0 26%,#2b4047)}
  .story .stage{min-height:125svh;padding-bottom:12svh}.story .copy::before{bottom:-14svh;background:linear-gradient(180deg,#2b404700,#2b4047d0 22%,#2b4047e6 80%,#2b404700)}
  #hero .btn{width:100%}
  #gde{display:grid;padding:var(--head) 0 0;gap:0;grid-template-rows:54svh auto}
