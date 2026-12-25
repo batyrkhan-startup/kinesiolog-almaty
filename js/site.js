@@ -85,7 +85,10 @@ if(C.name){$('#brand').textContent=C.name;$('#fbrand').textContent=C.name+', к�
 /* ---------- старт ---------- */
 drawZone();drawForm();scroll();
 try{const{Body3D}=await import('./body3d.js');B=new Body3D($('#body'),{mobile:narrow()||matchMedia('(pointer:coarse)').matches,still});
- await B.load('assets/body.bin',p=>{$('#load').style.setProperty('--p',p);$('#load span').textContent=`Загружаю анатомию, ${Math.round(p*100)}%`});
+ const bar=p=>{$('#load').style.setProperty('--p',p);$('#load span').textContent=`Загружаю анатомию, ${Math.round(p*100)}%`};
+ // модель берём с быстрого CDN (закреплённая версия этого же репозитория), запасной путь — сам сайт
+ const cdn=document.querySelector('link[rel=preload][as=fetch]').href;
+ try{await B.load(cdn,bar)}catch(e){console.warn('CDN недоступен',e);await B.load('assets/body.bin',bar)}
  B.onframe=drawLabels;B.speed=.55;Object.assign(B.cur,{az:120,d:narrow()?7:4.6});shoot();scroll();document.body.classList.add('up');window.B3=B;
  let w=innerWidth;addEventListener('resize',()=>{B.resize();if(innerWidth!==w){w=innerWidth;shoot(true)}});
 }catch(e){console.error(e);$('#load').textContent='3D-модель не загрузилась. Всё остальное на сайте работает.'}

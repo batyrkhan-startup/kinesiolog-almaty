@@ -5,6 +5,7 @@
 - Имя, WhatsApp, адрес и цена: `js/config.js`
 - Зоны боли и словарь мышц: `js/data.js`
 - Локальный просмотр: `node tools/serve.mjs`, затем http://localhost:4180
+- 3D-модель и three.js сайт берёт с jsDelivr по закреплённому коммиту. Если меняете `assets/body.bin` или `lib/three.module.js`, обновите хеш коммита в `index.html`.
 
 ## Лицензии
 
