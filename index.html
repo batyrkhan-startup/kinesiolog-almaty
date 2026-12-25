@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кинезиолог в Алматы</title>
+<meta name="claude:search" content="Сайт кинезиолога в Алматы с интерактивной 3D-анатомией: выберите, где болит, посмотрите, какие мышцы там работают, прочитайте исследования и отправьте заявку на приём.">
+<meta name="description" content="Кинезиолог в Алматы. Покажите на 3D-модели, где болит, узнайте, какие мышцы там работают, и запишитесь на приём.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b4047">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b4047'/%3E%3Cpath d='M16 4c6 5 6 19 0 24-6-5-6-19 0-24z' fill='%23c22a30'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:FLAR,VOLM,wght@0..100,0..100,300..800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#zapis">Сразу к записи</a>
+<div id="ground" aria-hidden="true"><canvas id="body"></canvas><svg id="lines"></svg><div id="tags"></div></div>
+<div id="load" role="status"><i></i><span>Загружаю анатомию</span></div>
+
+<header id="top">
+  <a class="mark" href="#hero"><svg viewBox="0 0 20 32" aria-hidden="true"><path d="M10 1c8 8 8 22 0 30C2 23 2 9 10 1z"/><path d="M10 5v22M6.500 9c-1.300 5-1.300 9 0 14M13.500 9c1.300 5 1.300 9 0 14"/></svg><span id="brand">Кинезиолог</span><small>Алматы</small></a>
+  <nav><a href="#gde">Где болит</a><a href="#spina">Как устроена спина</a><a href="#nauka">Исследования</a><a href="#priem">Приём</a></nav>
+  <a class="btn" href="#zapis">Записаться</a>
+</header>
+
+<main>
+<section id="hero" class="stage" data-shot="hero">
+  <div class="copy">
+    <h1>Сначала разберёмся, почему болит</h1>
+    <p class="lead">Я кинезиолог в Алматы. Проверяю, какие мышцы у вас работают, а какие нет, и подбираю упражнения под ваше тело.</p>
+    <div class="row"><a class="btn big" href="#zapis">Записаться на приём</a><a class="btn big line" href="#gde">Показать, где болит</a></div>
+    <p class="hint">Немеет нога, слабеет стопа или была травма? <a href="#vrach">Сначала к врачу</a></p>
+  </div>
+</section>
+
+<section id="gde" class="stage" data-shot="zone">
+  <div class="grab" id="grab" aria-hidden="true"></div>
+  <div class="panel">
+    <h2>Где у вас болит?</h2>
+    <div class="zones" id="zones" role="group" aria-label="Зона боли"></div>
+    <div id="zone" aria-live="polite"></div>
+  </div>
+  <div class="tools">
+    <div class="seg" id="layers" role="group" aria-label="Слой тела"><button data-l="2" aria-pressed="false">Снаружи</button><button data-l="1" aria-pressed="false">Глубже</button><button data-l="0" aria-pressed="false">Скелет</button></div>
+    <div id="card" hidden></div>
+    <p id="tip">Крутите модель и нажимайте на мышцы</p>
+  </div>
+</section>
+
+<div id="spina" class="story">
+  <section class="stage" data-shot="crack"><div class="copy">
+    <h2>Вам никто не вправлял позвонок</h2>
+    <p>Потому что он никуда не выпадал. Хруст под руками появляется, когда в суставной жидкости образуется полость с газом. Это засняли на МРТ в 2015 году, на суставе пальца.</p>
+    <p>После хруста часто становится легче. Но причина, по которой спина перегружена, может остаться на месте.</p></div></section>
+  <section class="stage" data-shot="erector"><div class="copy">
+    <h2>Держат её мышцы</h2>
+    <p>Разгибатели спины идут вдоль позвоночника, как два длинных каната. Под ними лежит многораздельная мышца, короткая, от позвонка к позвонку.</p>
+    <p>Когда спина болит долго, многораздельная нередко слабеет и уменьшается.</p></div></section>
+  <section class="stage" data-shot="psoas"><div class="copy">
+    <h2>Вы сидите, а она весь день укорочена</h2>
+    <p>Большая поясничная идёт от позвоночника прямо к бедру. Когда вы сидите, её концы сближены, и так проходит по восемь часов в день.</p>
+    <p>Поэтому поясницу я проверяю вместе с бёдрами.</p></div></section>
+  <section class="stage" data-shot="glute"><div class="copy">
+    <h2>Ягодичные не дорабатывают, поясница платит</h2>
+    <p>Большая ягодичная разгибает бедро: встать, подняться, поднять сумку с пола. Если она включается слабо, часть нагрузки может забирать поясница.</p>
+    <p>Болит в одном месте, а работать иногда нужно с другим.</p></div></section>
+  <section class="stage" data-shot="check"><div class="copy">
+    <h2>Поэтому я не ищу, что бы вам вправить</h2>
+    <p>Я смотрю, какие мышцы работают, а какие нет. На приёме вы увидите это сами: где сила есть, а где её не хватает.</p>
+    <a class="btn big" href="#zapis">Проверить свои мышцы</a></div></section>
+</div>
+
+<section id="nauka" class="solid bone">
+  <div class="wrap">
+    <div class="split">
+      <div><h2>Протрузия на снимке ещё не причина боли</h2>
+      <p class="lead">Исследователи собрали снимки 3110 человек, у которых спина не болела. Изменения в дисках нашли у многих, и с возрастом их больше.</p>
+      <p>Снимок полезен, когда его назначил врач. Но одна строчка в заключении не говорит, что спина сломана навсегда.</p></div>
+      <figure class="chart" aria-label="Доля людей без боли в спине, у которых на снимке есть изменения">
+        <figcaption>Изменения на снимке у людей <b>без боли в спине</b></figcaption>
+        <div class="grp"><h3>Дегенерация дисков</h3><div class="bar" style="--w:37%"><span>20 лет</span><i></i><b>37%</b></div><div class="bar" style="--w:96%"><span>80 лет</span><i></i><b>96%</b></div></div>
+        <div class="grp"><h3>Выбухание диска</h3><div class="bar" style="--w:30%"><span>20 лет</span><i></i><b>30%</b></div><div class="bar" style="--w:84%"><span>80 лет</span><i></i><b>84%</b></div></div>
+        <p class="src">Brinjikji и соавторы, AJNR, 2015. 33 исследования. <a href="https://pubmed.ncbi.nlm.nih.gov/25430861/" rel="noopener" target="_blank">Источник</a></p>
+      </figure>
+    </div>
+    <h2 class="mid">На что я опираюсь</h2>
+    <div class="papers">
+      <article><p class="fig">249 <small>исследований</small></p><h3>Упражнения при хронической боли в пояснице</h3><p>Через три месяца боль ниже примерно на 15 баллов из 100, чем без лечения или при обычном уходе.</p><p class="lim">Уверенность в выводе средняя. По сравнению с другими методами без операции разница небольшая.</p><a href="https://pubmed.ncbi.nlm.nih.gov/34580864/" rel="noopener" target="_blank">Кокрейновский обзор, 2021</a></article>
+      <article><p class="fig">1 час <small>в неделю</small></p><h3>Силовые упражнения для шеи и плеч</h3><p>У 447 офисных сотрудников проверили разный режим. Часа в неделю хватило, чтобы боль в шее и плечах уменьшилась.</p><p class="lim">Участники работали за компьютером. На другие профессии вывод переносится осторожно.</p><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3596862" rel="noopener" target="_blank">Рандомизированное исследование</a></article>
+      <article><p class="fig">619 млн <small>человек</small></p><h3>Поясница болит у каждого тринадцатого</h3><p>ВОЗ выпустила рекомендации, как лечить хроническую боль в пояснице без операции. В них есть упражнения и обучение пациента.</p><p class="lim">Туда же входят мануальная терапия, массаж и психологическая помощь. Упражнения не единственный путь.</p><a href="https://www.who.int/news/item/07-12-2023-who-releases-guidelines-on-chronic-low-back-pain" rel="noopener" target="_blank">Рекомендации ВОЗ, 2023</a></article>
+      <article><p class="fig">0,31 <small>секунды</small></p><h3>Что такое хруст в суставе</h3><p>На МРТ в реальном времени увидели: в момент щелчка в суставе появляется полость с газом.</p><p class="lim">Снимали суставы пальцев одного человека.</p><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4398549/" rel="noopener" target="_blank">PLOS ONE, 2015</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="priem" class="solid white">
+  <div class="wrap">
+    <h2>Как проходит первый приём</h2>
+    <ol class="steps">
+      <li><h3>Разговор</h3><p>Когда началось, что усиливает боль, что уже пробовали. Снимки возьмите, если они есть. Специально делать не нужно.</p></li>
+      <li><h3>Движение</h3><p>Наклониться, присесть, поднять руку, постоять на одной ноге. Смотрю, где тело бережёт себя.</p></li>
+      <li><h3>Мышцы</h3><p>Проверяю силу и выносливость по очереди, слева и справа. Результат объясняю сразу.</p></li>
+      <li><h3>План</h3><p>Уходите с несколькими упражнениями под вашу задачу и понимаете, зачем каждое.</p></li>
+    </ol>
+    <p id="facts" hidden></p>
+    <a class="btn big" href="#zapis">Выбрать время</a>
+  </div>
+</section>
+
+<section id="vrach" class="solid red">
+  <div class="wrap split">
+    <div><h2>Когда не ко мне, а к врачу</h2><p class="lead">С этими признаками сначала нужен врач. После осмотра, если он разрешит нагрузку, продолжим.</p><p>Если признаки появились внезапно, не ждите приёма, звоните <a href="tel:103"><b>103</b></a>.</p></div>
+    <ul class="flags">
+      <li>Немеет или слабеет нога, рука, стопа</li><li>Немеет промежность, трудно удержать или начать мочеиспускание</li><li>Боль после падения, удара или аварии</li><li>Боль вместе с температурой или ознобом</li><li>Худеете без причины или раньше был рак</li><li>Боль не стихает в покое и будит каждую ночь</li>
+    </ul>
+  </div>
+</section>
+
+<section id="voprosy" class="solid white">
+  <div class="wrap split">
+    <h2>О чём обычно спрашивают перед записью</h2>
+    <div class="faq">
+      <details open><summary>Я уже ходил на массаж, помогло на три дня. Чем это отличается?</summary><p>Массаж может снять напряжение, и это приятно. Я ищу, почему оно возвращается: какой мышце не хватает силы и что её перегружает. Дальше основную работу делают упражнения.</p></details>
+      <details><summary>Сколько понадобится приёмов?</summary><p>До осмотра честно ответить нельзя. После первого приёма вы получите план и признаки, по которым поймёте, что он работает. Если их нет, план меняем или я направляю вас к врачу.</p></details>
+      <details><summary>Нужно ли сначала сделать МРТ?</summary><p>Для первого приёма обычно нет. Если на осмотре я увижу повод для обследования, скажу об этом и отправлю к врачу.</p></details>
+      <details><summary>Мне будет больно?</summary><p>Проверка идёт в пределах терпимого. Если становится неприятно, говорите, и мы останавливаемся. После непривычных упражнений мышцы могут поныть день или два.</p></details>
+      <details><summary>Я совсем не спортсмен. Справлюсь?</summary><p>Да. Упражнения начинаются с того, что вы можете сейчас. Для кого-то первое задание — спокойно вставать со стула без рук.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="zapis" class="stage" data-shot="book">
+  <form id="form" class="panel" novalidate>
+    <h2>Запись на приём</h2>
+    <fieldset><legend>Что беспокоит</legend><div class="chips" id="fzone"></div><p id="said" hidden></p></fieldset>
+    <fieldset><legend>Как давно</legend><div class="chips" id="fdur"></div></fieldset>
+    <fieldset><legend>Какой день удобен</legend><div class="days" id="fday"></div></fieldset>
+    <fieldset><legend>Время</legend><div class="chips" id="ftime"></div></fieldset>
+    <div class="two"><label>Как вас зовут<input id="fname" autocomplete="given-name" maxlength="60"></label><label>Телефон<input id="fphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" maxlength="22"></label></div>
+    <p id="err" role="alert"></p>
+    <button class="btn big" type="submit">Отправить в WhatsApp</button>
+    <p class="hint">Откроется WhatsApp с готовым сообщением. Точное время подтвердят в ответ. На сайте ваши данные не сохраняются.</p>
+    <div id="done" hidden></div>
+  </form>
+</section>
+</main>
+
+<footer class="solid"><div class="wrap">
+  <p class="fmark" id="fbrand">Кинезиолог в Алматы</p><p id="contacts"></p>
+  <p class="small">Материалы сайта помогают разобраться и не заменяют консультацию врача.</p>
+  <p class="small">3D-модель Écorché: BodyParts3D, © The Database Center for Life Science (CC BY 4.0), и Z-Anatomy (CC BY-SA 4.0). Модель упрощена и перекодирована, распространяется по <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener" target="_blank">CC BY-SA 4.0</a>. <a href="assets/ATTRIBUTION.md" target="_blank">Подробнее</a></p>
+</div></footer>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
