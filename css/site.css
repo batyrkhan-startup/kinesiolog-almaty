@@ -102,3 +102,9 @@ footer.solid{background:var(--deep);color:#fff;padding-block:56px}footer .wrap{d
 .stage{scroll-margin-top:calc(var(--head)*-1)}.solid{scroll-margin-top:calc(var(--head)*-1 + 1px)}
 .stage{isolation:isolate}
 @media(max-width:820px){footer.solid{padding-bottom:40px}h1{font-size:38px}#hero .copy::before{background:linear-gradient(180deg,#2b404700,#2b4047d9 20%,#2b4047 45%)}#hero .hint{font-size:14px!important}}
+/* Ратмир на первом экране, анатомия стоит за ним */
+#hero{overflow:clip}#hero .copy{z-index:2;width:min(43vw,600px)}
+.me{position:absolute!important;bottom:0;left:65.5%;height:min(calc(100% - var(--head) - 12px),66vw);width:auto;max-width:none;transform:translateX(-50%);-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000);pointer-events:none}
+.who{display:flex;align-items:center;gap:18px}.who img{width:84px;height:84px;flex:none;border-radius:50%;object-fit:cover;background:var(--mist)}
+@media(max-width:820px){#hero .copy{width:100%}.me{left:44%;top:calc(var(--head) + 6px);bottom:auto;height:min(66svh,140vw)}.who{gap:14px}.who img{width:68px;height:68px}.who h2{font-size:30px}.mark small{font-size:14px}}
+@media(max-width:400px){.mark small{white-space:normal;line-height:1.1;font-size:13px}}

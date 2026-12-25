@@ -10,7 +10,7 @@ const only=(...rx)=>(n,m)=>m.l===0?{}:rx.some(r=>r.test(n))?{}:{hide:1};
 const ERE=/longissimus thoracis|iliocostalis (lumborum|thoracis)|^spinalis thoracis/i,MUL=/multifidus|rotatores/i,PSO=/psoas major|iliacus/i,GMX=/gluteus maximus/i,GMD=/gluteus (medius|minimus)/i;
 const ARM=m=>!m.l&&Math.abs(m.c[0])>.17&&m.c[1]>.5;
 const SHOTS={
- hero:()=>({cam:{az:205,el:3,d:3.05,x:0,y:1.16,z:0},paint:()=>({}),labels:[]}),
+ hero:()=>({cam:{az:205,el:3,d:3.2,x:0,y:1.12,z:0},paint:()=>({}),labels:[]}),
  crack:()=>({cam:{az:150,el:7,d:.98,x:0,y:1.1,z:-.02},paint:(n,m)=>m.l||ARM(m)?{hide:1}:n==='Fourth lumbar vertebra'?{heat:1}:{},labels:[['Fourth lumbar vertebra',.9,.5,.2,1,'Четвёртый поясничный']]}),
  erector:()=>({cam:{az:192,el:4,d:1.75,x:0,y:1.2,z:0},paint:(n,m)=>ERE.test(n)?{}:MUL.test(n)?{heat:.7}:m.l||ARM(m)?{hide:1}:{},labels:[['Longissimus thoracis',.6,.55,.1,-1,'Разгибатели спины'],['Multifidus lumborum',.12,.62,.05,1,'Многораздельная']]}),
  psoas:()=>({cam:{az:62,el:7,d:2.35,x:0,y:.98,z:.2,flex:1.48},paint:(n,m)=>/psoas/i.test(n)?{heat:.6}:/iliacus/i.test(n)?{}:m.l||ARM(m)?{hide:1}:{},labels:[['Psoas major',.5,.7,.6,1,'Большая поясничная']]}),
@@ -21,8 +21,8 @@ const SHOTS={
  book:()=>{const z=zoneOf(S.fz||S.zone);return{cam:{...z.shot,d:z.shot.d*1.35},labels:[],paint:(n,m)=>!m.l?{}:z.hot.test(n)?{heat:.75}:z.off?.test(n)?{hide:1}:{soft:.75}}}};
 let labels=[];
 function shoot(keep){if(!B?.ready||!S.shot)return;const s=SHOTS[S.shot](),c={...s.cam},m=narrow();
- if(m){c.d*=S.shot==='hero'?1.6:1.6;c.oy=S.shot==='hero'?-.13:S.shot==='book'?-.26:-.2;c.ox=0;if(S.shot==='psoas')c.d*=1.25}
- else{c.ox=S.shot==='zone'?.16:S.shot==='book'?.25:.2;c.oy=.02;const a=innerWidth/innerHeight;if(a<1.5)c.d*=1.5/a}
+ if(m){c.d*=S.shot==='hero'?1.6:1.6;c.oy=S.shot==='hero'?-.13:S.shot==='book'?-.26:-.2;c.ox=S.shot==='hero'?.27:0;if(S.shot==='psoas')c.d*=1.25}
+ else{c.ox=S.shot==='zone'?.16:S.shot==='book'?.25:S.shot==='hero'?.36:.2;c.oy=.02;const a=innerWidth/innerHeight;if(a<1.5)c.d*=1.5/a}
  if(keep)for(const k of['az','el'])delete c[k];
  B.look(c,!keep);B.paint((n,mm)=>s.paint(n,mm,B.names.indexOf(n)));
  labels=(m?s.labels.slice(0,1):s.labels).map(([n,x,y,z,sd,t])=>({p:B.anchor(n,x,y,z,sd),t,sd,o:0}));$('#tags').replaceChildren(...labels.map(l=>l.e=el('span',{textContent:l.t,style:'opacity:0'})));$('#lines').replaceChildren();
@@ -71,7 +71,7 @@ function drawForm(){chip('#fzone',ZONES.map(z=>[z.id,z.ru]),'fz');chip('#fdur',D
  const s=S.said[S.fz]||[];$('#said').hidden=!s.length;$('#said').textContent='Вы отметили: '+s.join(', ').toLowerCase()+'.'}
 $('#form').onsubmit=e=>{e.preventDefault();const n=$('#fname'),p=$('#fphone'),dg=p.value.replace(/\D/g,''),bad=[[!S.fz,'что беспокоит'],[!S.day,'день'],[!S.time,'время'],[!n.value.trim(),'имя'],[dg.length<10||dg.length>12,'телефон полностью']].filter(x=>x[0]).map(x=>x[1]);
  n.setAttribute('aria-invalid',!n.value.trim());p.setAttribute('aria-invalid',dg.length<10||dg.length>12);$('#err').textContent=bad.length?'Осталось указать: '+bad.join(', ')+'.':'';$('#done').hidden=true;if(bad.length)return;
- const s=S.said[S.fz]||[],msg=['Здравствуйте! Хочу записаться на приём.','Беспокоит: '+zoneOf(S.fz).ru.toLowerCase()+(s.length?' ('+s.join('; ').toLowerCase()+')':''),S.dur&&'Как давно: '+S.dur.toLowerCase(),'Удобно: '+S.day+', '+S.time.toLowerCase(),'Имя: '+n.value.trim(),'Телефон: '+p.value.trim()].filter(Boolean).join('\n');
+ const s=S.said[S.fz]||[],msg=['Здравствуйте'+(C.name?', '+C.name.split(' ')[0]:'')+'! Хочу записаться на приём.','Беспокоит: '+zoneOf(S.fz).ru.toLowerCase()+(s.length?' ('+s.join('; ').toLowerCase()+')':''),S.dur&&'Как давно: '+S.dur.toLowerCase(),'Удобно: '+S.day+', '+S.time.toLowerCase(),'Имя: '+n.value.trim(),'Телефон: '+p.value.trim()].filter(Boolean).join('\n');
  if(C.whatsapp){open('https://wa.me/'+C.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener');return}
  const c=el('button',{type:'button',className:'btn',textContent:'Скопировать'});c.onclick=async()=>{try{await navigator.clipboard.writeText(msg);c.textContent='Скопировано'}catch{getSelection().selectAllChildren($('#done pre'))}};
  $('#done').hidden=false;$('#done').replaceChildren(el('b',{textContent:'Заявка готова, но номер WhatsApp ещё не подключён. Сообщение никуда не отправлено.'}),el('pre',{textContent:msg}),c)};
